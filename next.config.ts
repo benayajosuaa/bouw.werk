@@ -1,13 +1,26 @@
 import type { NextConfig } from "next";
 
+import { indexable } from "./src/config/site";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
+  async headers() {
+    return indexable
+      ? []
+      : [
+          {
+            source: "/:path*",
+            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+          },
+        ];
+  },
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

@@ -1,69 +1,233 @@
-import Image from "next/image";
+import { ArrowDown, ArrowUp, ArrowUpRight, Menu } from "lucide-react";
+import { site, indexable } from "@/config/site";
+import { works, services, faq, links } from "@/data/studio";
+import { Label, Photo, Consult, Accordion } from "@/components/Editorial";
+import Featured from "@/components/Featured";
+import StudioControls from "@/components/StudioControls";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <a href="#utama" className="skip">
+        Lewati navigasi
+      </a>
+      <header>
+        <div className="wrap nav">
+          <a className="wordmark" href="#atas">
+            {site.name}
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav aria-label="Navigasi utama">
+            {links.map(([name, id]) => (
+              <a key={id} href={"#" + id}>
+                {name}
+              </a>
+            ))}
+          </nav>
+          <Consult className="nav-contact">Hubungi Kami</Consult>
+          <button className="menu" data-menu aria-label="Buka navigasi">
+            <Menu />
+          </button>
         </div>
+      </header>
+      <main id="utama">
+        <section id="atas" className="wrap hero">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="label studio-label">
+                <i /> ARCHITECTURE &amp; INTERIOR STUDIO
+              </div>
+              <h1>
+                <span>
+                  <b>Arsitektur</b>
+                </span>
+                <span>
+                  <b>&amp; Interior.</b>
+                </span>
+              </h1>
+              <div className="locale">
+                <span /> {site.areas.join(" — ")}
+              </div>
+              <p>
+                Kami merancang rumah dan ruang interior dengan memperhatikan
+                cara Anda tinggal, beraktivitas, dan menggunakan setiap ruang.
+              </p>
+              <div className="actions">
+                <Consult className="solid">Diskusikan Proyek</Consult>
+                <a className="text-link" href="#portofolio">
+                  Lihat Portofolio <ArrowDown size={16} />
+                </a>
+              </div>
+            </div>
+            <figure className="hero-figure">
+              <div className="print">
+                <Photo item={works[0]} hero />
+              </div>
+              <figcaption>
+                <span>FIG. 01</span>
+                <span>{works[0].title}</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div className="hero-foot label">
+            <span>JASA ARSITEKTUR &amp; DESAIN INTERIOR</span>
+            <a href="#profil">
+              SCROLL TO EXPLORE <ArrowDown size={14} />
+            </a>
+          </div>
+        </section>
+        <section id="profil" className="wrap section editorial">
+          <Label>01 / PROFIL</Label>
+          <div>
+            <h2>Setiap rumah berawal dari cara penghuninya menjalani hari.</h2>
+            <div className="columns">
+              <p>
+                Kami menyediakan jasa arsitektur dan desain interior untuk
+                hunian di Jakarta Selatan dan Bintaro. Setiap rancangan dimulai
+                dengan memahami kebutuhan ruang, kondisi bangunan, serta
+                preferensi penghuninya.
+              </p>
+              <p>
+                Mulai dari penataan ruang hingga pemilihan material, kami
+                membantu menyusun desain yang sesuai dengan fungsi dan karakter
+                hunian.
+              </p>
+            </div>
+          </div>
+        </section>
+        <Featured />
+        <section id="portofolio" className="wrap section">
+          <Label>03 / PORTOFOLIO</Label>
+          <h2>Karya Pilihan.</h2>
+          <div className="gallery">
+            {works.map((work, i) => (
+              <button
+                className="work"
+                data-work={i}
+                key={work.file}
+                aria-label={"Lihat " + work.title}
+              >
+                <span className="work-photo">
+                  <Photo item={work} />
+                </span>
+                <span className="work-meta label">
+                  <span>FIG. 0{i + 1}</span>
+                  <span>ARSITEKTUR HUNIAN</span>
+                </span>
+                <span className="work-title">
+                  <span>{work.title}</span>
+                  <ArrowUpRight />
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section id="layanan" className="wrap section editorial ruled">
+          <div>
+            <Label>04 / LAYANAN</Label>
+            <h2>Layanan Kami.</h2>
+          </div>
+          <Accordion items={services} service />
+        </section>
+        <section className="area">
+          <div className="wrap section">
+            <h2>
+              Jasa Arsitek dan Desain Interior
+              <br /> di Jakarta Selatan dan Bintaro.
+            </h2>
+            <div className="area-grid">
+              <p>
+                Kami melayani kebutuhan desain arsitektur dan interior untuk
+                hunian di Jakarta Selatan dan Bintaro. Anda dapat mendiskusikan
+                kondisi lahan, kebutuhan ruang, referensi desain, serta rencana
+                anggaran melalui WhatsApp.
+              </p>
+              {site.areas.map((a, i) => (
+                <div key={a}>
+                  <h3>
+                    <small className="label">0{i + 1} / </small>
+                    {a}
+                  </h3>
+                  <p>
+                    {i
+                      ? "Perencanaan arsitektur dan penataan interior untuk hunian di kawasan Bintaro."
+                      : "Jasa desain arsitektur dan interior untuk kebutuhan hunian di wilayah Jakarta Selatan."}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="faq" className="wrap section editorial">
+          <h2>Pertanyaan yang Sering Diajukan.</h2>
+          <Accordion items={faq} />
+        </section>
+        <section id="kontak" className="contact">
+          <div className="wrap section">
+            <Label>05 / KONTAK</Label>
+            <h2>
+              Mari Bicarakan
+              <br />
+              Rencana Anda.
+            </h2>
+            <p>
+              Ceritakan lokasi, kebutuhan ruang, dan gambaran hunian yang ingin
+              Anda wujudkan.
+            </p>
+            <Consult className="outline">Konsultasi via WhatsApp</Consult>
+          </div>
+        </section>
       </main>
-    </div>
+      <footer className="wrap">
+        <div className="foot-grid">
+          <div>
+            <a href="#atas" className="wordmark">
+              {site.name}
+            </a>
+            <p>
+              Architecture &amp; Interior
+              <br />
+              {site.areas.join(" — ")}
+            </p>
+          </div>
+          <nav aria-label="Navigasi footer">
+            {[
+              ["Profil", "profil"],
+              ["Portofolio", "portofolio"],
+              ...links.slice(2),
+              ["Kontak", "kontak"],
+            ].map(([n, id]) => (
+              <a key={id} href={"#" + id}>
+                {n}
+              </a>
+            ))}
+          </nav>
+          <a className="text-link" href="#atas">
+            Kembali ke atas <ArrowUp size={16} />
+          </a>
+        </div>
+        {site.demo && (
+          <div className="credit label">
+            Website demo by <a href="https://www.kamar320.com">Kamar320</a>.
+          </div>
+        )}
+      </footer>
+      {indexable && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: site.name,
+              url: site.domain,
+              telephone: "+" + site.phone,
+              areaServed: site.areas,
+              description: site.description,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <StudioControls />
+    </>
   );
 }
