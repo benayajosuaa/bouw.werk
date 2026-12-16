@@ -4,10 +4,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { scenes } from "@/data/studio";
-import { Label, Photo } from "./Editorial";
+import { Photo } from "./Editorial";
 
 export default function Featured() {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const [current, setCurrent] = useState(0);
   useLayoutEffect(() => {
@@ -45,53 +45,54 @@ export default function Featured() {
       );
   }
   return (
-    <section id="proyek" className="featured" ref={root}>
-      <div className="wrap feature-grid">
-        <div className="feature-copy">
-          <Label>02 / PROYEK UTAMA</Label>
-          <h2>
-            Satu Hunian,
-            <br />
-            Tiga Perspektif.
-          </h2>
-          <div className="scene-info">
-            <span className="label">0{current + 1} / 03</span>
-            <div className="progress">
-              <i style={{ transform: "scaleX(" + (current + 1) / 3 + ")" }} />
-            </div>
-            <div key={current} className="scene-text">
-              <h3>{scenes[current].title}</h3>
-              <p>{scenes[current].text}</p>
-            </div>
-            <div className="controls">
-              <button
-                aria-label="Perspektif sebelumnya"
-                disabled={!current}
-                onClick={() => move(-1)}
-              >
-                <ArrowLeft />
-              </button>
-              <button
-                aria-label="Perspektif berikutnya"
-                disabled={current === 2}
-                onClick={() => move(1)}
-              >
-                <ArrowRight />
-              </button>
+    <section id="proyek">
+      <div className="featured" ref={root}>
+        <div className="wrap feature-grid">
+          <div className="feature-copy">
+            <h2>
+              Satu Hunian,
+              <br />
+              Tiga Perspektif.
+            </h2>
+            <div className="scene-info">
+              <span className="label">0{current + 1} / 03</span>
+              <div className="progress">
+                <i style={{ transform: "scaleX(" + (current + 1) / 3 + ")" }} />
+              </div>
+              <div key={current} className="scene-text">
+                <h3>{scenes[current].title}</h3>
+                <p>{scenes[current].text}</p>
+              </div>
+              <div className="controls">
+                <button
+                  aria-label="Perspektif sebelumnya"
+                  disabled={!current}
+                  onClick={() => move(-1)}
+                >
+                  <ArrowLeft />
+                </button>
+                <button
+                  aria-label="Perspektif berikutnya"
+                  disabled={current === 2}
+                  onClick={() => move(1)}
+                >
+                  <ArrowRight />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="scenes">
-          {scenes.map((s, i) => (
-            <figure className={i <= current ? "shown" : ""} key={s.file}>
-              <Photo item={s} />
-              <figcaption>
-                <span className="label">0{i + 1} / 03</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </figcaption>
-            </figure>
-          ))}
+          <div className="scenes">
+            {scenes.map((s, i) => (
+              <figure className={i <= current ? "shown" : ""} key={s.file}>
+                <Photo item={s} />
+                <figcaption>
+                  <span className="label">0{i + 1} / 03</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

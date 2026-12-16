@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Menu } from "lucide-react";
 import { site, indexable } from "@/config/site";
 import { works, services, faq, links } from "@/data/studio";
-import { Label, Photo, Consult, Accordion } from "@/components/Editorial";
+import { Photo, Consult, Accordion } from "@/components/Editorial";
 import Featured from "@/components/Featured";
 import StudioControls from "@/components/StudioControls";
+
+import VideoCover from "@/components/sections/VideoCover";
+import ProjectGallery from "@/components/sections/ProjectGallery";
 
 export default function Home() {
   return (
@@ -11,26 +14,29 @@ export default function Home() {
       <a href="#utama" className="skip">
         Lewati navigasi
       </a>
-      <header>
+      <header className="over-cover">
         <div className="wrap nav">
           <a className="wordmark" href="#atas">
             {site.name}
           </a>
           <nav aria-label="Navigasi utama">
-            {links.map(([name, id]) => (
+            {links.slice(0, 3).map(([name, id]) => (
               <a key={id} href={"#" + id}>
                 {name}
               </a>
             ))}
           </nav>
-          <Consult className="nav-contact">Hubungi Kami</Consult>
+          <a className="nav-contact" href="#kontak">
+            Kontak <ArrowUpRight size={16} />
+          </a>
           <button className="menu" data-menu aria-label="Buka navigasi">
-            <Menu />
+            Menu <Menu size={18} />
           </button>
         </div>
       </header>
       <main id="utama">
-        <section id="atas" className="wrap hero">
+        <VideoCover />
+        <section id="studio" className="wrap hero">
           <div className="hero-grid">
             <div className="hero-copy">
               <div className="label studio-label">
@@ -38,18 +44,19 @@ export default function Home() {
               </div>
               <h1>
                 <span>
-                  <b>Arsitektur</b>
+                  <b>Jasa Arsitek dan</b>
                 </span>
                 <span>
-                  <b>&amp; Interior.</b>
+                  <b>Desain Interior.</b>
                 </span>
               </h1>
               <div className="locale">
                 <span /> {site.areas.join(" — ")}
               </div>
               <p>
-                Kami merancang rumah dan ruang interior dengan memperhatikan
-                cara Anda tinggal, beraktivitas, dan menggunakan setiap ruang.
+                Kami membantu Anda merancang hunian dengan memperhatikan
+                kebutuhan ruang, kondisi bangunan, dan cara Anda menjalani
+                aktivitas sehari-hari.
               </p>
               <div className="actions">
                 <Consult className="solid">Diskusikan Proyek</Consult>
@@ -60,7 +67,7 @@ export default function Home() {
             </div>
             <figure className="hero-figure">
               <div className="print">
-                <Photo item={works[0]} hero />
+                <Photo item={works[0]} />
               </div>
               <figcaption>
                 <span>FIG. 01</span>
@@ -76,7 +83,6 @@ export default function Home() {
           </div>
         </section>
         <section id="profil" className="wrap section editorial">
-          <Label>01 / PROFIL</Label>
           <div>
             <h2>Setiap rumah berawal dari cara penghuninya menjalani hari.</h2>
             <div className="columns">
@@ -95,35 +101,9 @@ export default function Home() {
           </div>
         </section>
         <Featured />
-        <section id="portofolio" className="wrap section">
-          <Label>03 / PORTOFOLIO</Label>
-          <h2>Karya Pilihan.</h2>
-          <div className="gallery">
-            {works.map((work, i) => (
-              <button
-                className="work"
-                data-work={i}
-                key={work.file}
-                aria-label={"Lihat " + work.title}
-              >
-                <span className="work-photo">
-                  <Photo item={work} />
-                </span>
-                <span className="work-meta label">
-                  <span>FIG. 0{i + 1}</span>
-                  <span>ARSITEKTUR HUNIAN</span>
-                </span>
-                <span className="work-title">
-                  <span>{work.title}</span>
-                  <ArrowUpRight />
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
+        <ProjectGallery />
         <section id="layanan" className="wrap section editorial ruled">
           <div>
-            <Label>04 / LAYANAN</Label>
             <h2>Layanan Kami.</h2>
           </div>
           <Accordion items={services} service />
@@ -163,7 +143,6 @@ export default function Home() {
         </section>
         <section id="kontak" className="contact">
           <div className="wrap section">
-            <Label>05 / KONTAK</Label>
             <h2>
               Mari Bicarakan
               <br />

@@ -4,13 +4,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { X, ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
-import { works, links } from "@/data/studio";
+import { links } from "@/data/studio";
 import { site } from "@/config/site";
-import { Photo } from "./Editorial";
+import Image from "next/image";
+import { projects, type Project } from "@/data/projects";
 
 type Panel =
   | { kind: "demo" | "menu" }
-  | { kind: "work"; index: number }
+  | { kind: "work"; index: number; items: Project[] }
   | { kind: "message"; message: string };
 const storageKey = "bouw-werk-demo-seen";
 export default function StudioControls() {
@@ -25,8 +26,8 @@ export default function StudioControls() {
     setPanel((p) =>
       p?.kind === "work"
         ? {
-            kind: "work",
-            index: (p.index + step + works.length) % works.length,
+            ...p,
+            index: (p.index + step + p.items.length) % p.items.length,
           }
         : p,
     );
@@ -51,10 +52,14 @@ export default function StudioControls() {
       else setReady(true);
     });
     const header = document.querySelector("header")!;
+    const cover = document.getElementById("atas")!;
     const anchors = [...header.querySelectorAll<HTMLAnchorElement>("nav a")];
     const regions = anchors.map((a) => document.querySelector(a.hash)!);
     const update = () => {
-      header.classList.toggle("compact", window.scrollY > 40);
+      header.classList.toggle(
+        "over-cover",
+        cover.getBoundingClientRect().bottom > header.offsetHeight + 1,
+      );
       const active = regions.findLastIndex(
         (r) => r.getBoundingClientRect().top < innerHeight * 0.45,
       );
@@ -70,16 +75,24 @@ export default function StudioControls() {
       if (!el) return;
       previousFocus.current = el;
       if (el.hasAttribute("data-menu")) setPanel({ kind: "menu" });
-      else if (el.dataset.work !== undefined)
-        setPanel({ kind: "work", index: Number(el.dataset.work) });
-      else if (el.dataset.message)
+      else if (el.dataset.work !== undefined) {
+        e.preventDefault();
+        const items = projects.filter(
+          (p) =>
+            el.dataset.filter === "Semua" || p.category === el.dataset.filter,
+        );
+        const index = items.findIndex((p) => p.id === el.dataset.work);
+        if (index >= 0) setPanel({ kind: "work", index, items });
+      } else if (el.dataset.message)
         setPanel({ kind: "message", message: el.dataset.message });
     }
     update();
+    window.addEventListener("resize", update);
     window.addEventListener("scroll", update, { passive: true });
     document.addEventListener("click", click);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("resize", update);
       window.removeEventListener("scroll", update);
       document.removeEventListener("click", click);
     };
@@ -105,6 +118,8 @@ export default function StudioControls() {
 
   useEffect(() => {
     if (!ready) return;
+    document.documentElement.dataset.studioReady = "true";
+    window.dispatchEvent(new Event("studio-ready"));
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -124,11 +139,10 @@ export default function StudioControls() {
           { opacity: 0, y: 8, stagger: 0.065 },
           0.12,
         )
-        .from(".nav nav a", { opacity: 0, stagger: 0.045 }, 0)
         .from(".hero-foot", { scaleX: 0, transformOrigin: "left" }, 0.1);
       gsap.utils
         .toArray<HTMLElement>(
-          ".section > h2,.editorial > div,.work,.scenes figcaption",
+          ".section > h2,.editorial > div,.scenes figcaption",
         )
         .forEach((el) => {
           gsap.from(el, {
@@ -157,12 +171,13 @@ export default function StudioControls() {
     const refresh = () => ScrollTrigger.refresh();
     document.addEventListener("toggle", refresh, true);
     return () => {
+      delete document.documentElement.dataset.studioReady;
       mm.revert();
       document.removeEventListener("toggle", refresh, true);
     };
   }, [ready]);
 
-  const work = panel?.kind === "work" ? works[panel.index] : null;
+  const work = panel?.kind === "work" ? panel.items[panel.index] : null;
   return (
     <dialog
       ref={dialog}
@@ -214,9 +229,12 @@ export default function StudioControls() {
             ? "KAMAR320 / WEBSITE DEMO"
             : panel?.kind === "message"
               ? "WHATSAPP / PRATINJAU"
-              : site.name}
+              : panel?.kind === "work"
+                ? site.name + " / PORTOFOLIO"
+                : site.name}
         </span>
         <button className="close" aria-label="Tutup" onClick={close}>
+          {panel?.kind === "work" && "Tutup"}
           <X size={20} />
         </button>
       </div>
@@ -273,9 +291,15 @@ export default function StudioControls() {
       )}
       {work && panel?.kind === "work" && (
         <div className="lightbox">
-          <Photo item={work} />
+          <Image
+            src={work.file}
+            width={work.width}
+            height={work.height}
+            alt={work.alt}
+            sizes="(max-width: 700px) 90vw, 80vw"
+          />
           <div aria-live="polite">
-            <span className="label">0{panel.index + 1} / 04</span>
+            <span className="label">{work.category}</span>
             <h2 id="panel-title">{work.title}</h2>
             <p>{work.text}</p>
             <div className="controls">
@@ -285,6 +309,9 @@ export default function StudioControls() {
               >
                 <ArrowLeft />
               </button>
+              <span className="label">
+                {panel.index + 1} / {panel.items.length}
+              </span>
               <button
                 onClick={() => changeWork(1)}
                 aria-label="Karya berikutnya"

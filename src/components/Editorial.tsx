@@ -2,23 +2,17 @@ import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { site } from "@/config/site";
 
-export function Label({ children }: { children: React.ReactNode }) {
-  return <div className="label">[ {children} ]</div>;
-}
 export function Photo({
   item,
-  hero = false,
 }: {
-  item: { file: string; text: string };
-  hero?: boolean;
+  item: { file: string; text: string; width: number };
 }) {
   return (
     <Image
       src={item.file}
       alt={item.text}
-      width={560}
-      height={560}
-      preload={hero}
+      width={item.width}
+      height={item.width}
       sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1280px) 44vw, 560px"
       className="photo"
     />
