@@ -37,7 +37,7 @@ export default function VideoCover() {
         film.pause();
         return;
       }
-      if (!film.hasAttribute("src")) film.src = "/cover/jasa.mp4";
+      if (!film.hasAttribute("src")) film.src = film.dataset.source!;
       film.play().catch(() => {
         if (token === attempt) manual = false;
       });
@@ -121,6 +121,7 @@ export default function VideoCover() {
       <div className="cover-film">
         <video
           ref={video}
+          data-source="/cover/jasa.mp4"
           poster="/cover/studio.webp"
           loop
           muted

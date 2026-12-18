@@ -13,6 +13,7 @@ export default function StudioFrame({
   const base = home ? "" : "/";
   return (
     <>
+      <StudioControls home={home} />
       <a href="#utama" className="skip">
         Lewati navigasi
       </a>
@@ -71,7 +72,6 @@ export default function StudioFrame({
           </div>
         )}
       </footer>
-      <StudioControls home={home} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -7,11 +7,16 @@ import { X, ArrowUpRight } from "lucide-react";
 import { links } from "@/data/studio";
 import { site } from "@/config/site";
 
+import Preloader from "./ui/Preloader";
+import { preloader } from "@/config/preloader";
+
 export default function StudioControls({ home }: { home: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const scroll = useRef<Lenis | null>(null);
   const [opened, setOpened] = useState(false);
+  const [ready, setReady] = useState(!home || !preloader.enabled);
+  const enter = useCallback(() => setReady(true), []);
   function close() {
     setOpened(false);
   }
@@ -79,6 +84,7 @@ export default function StudioControls({ home }: { home: boolean }) {
   }, [opened]);
 
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.dataset.studioReady = "true";
     window.dispatchEvent(new Event("studio-ready"));
     gsap.registerPlugin(ScrollTrigger);
@@ -112,51 +118,54 @@ export default function StudioControls({ home }: { home: boolean }) {
       mm.revert();
       document.removeEventListener("toggle", refresh, true);
     };
-  }, []);
+  }, [ready]);
 
   return (
-    <dialog
-      ref={dialog}
-      className="panel navigation"
-      aria-labelledby="panel-title"
-      data-lenis-prevent
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Tab") {
-          const items =
-            dialog.current!.querySelectorAll<HTMLElement>("button,a[href]");
-          const first = items[0],
-            last = items[items.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
+    <>
+      {!ready && <Preloader onComplete={enter} />}
+      <dialog
+        ref={dialog}
+        className="panel navigation"
+        aria-labelledby="panel-title"
+        data-lenis-prevent
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Tab") {
+            const items =
+              dialog.current!.querySelectorAll<HTMLElement>("button,a[href]");
+            const first = items[0],
+              last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
           }
-        }
-      }}
-    >
-      <div className="panel-head">
-        <span className="label">{site.name}</span>
-        <button className="close" aria-label="Tutup" onClick={close}>
-          <X size={20} />
-        </button>
-      </div>
-      <nav className="mobile-links" aria-label="Navigasi seluler">
-        <h2 id="panel-title" className="label">
-          Navigasi
-        </h2>
-        {[...links, ["Kontak", "kontak"]].map(([n, id]) => (
-          <a key={id} href={(home ? "" : "/") + "#" + id} onClick={close}>
-            {n}
-            <ArrowUpRight />
-          </a>
-        ))}
-      </nav>
-    </dialog>
+        }}
+      >
+        <div className="panel-head">
+          <span className="label">{site.name}</span>
+          <button className="close" aria-label="Tutup" onClick={close}>
+            <X size={20} />
+          </button>
+        </div>
+        <nav className="mobile-links" aria-label="Navigasi seluler">
+          <h2 id="panel-title" className="label">
+            Navigasi
+          </h2>
+          {[...links, ["Kontak", "kontak"]].map(([n, id]) => (
+            <a key={id} href={(home ? "" : "/") + "#" + id} onClick={close}>
+              {n}
+              <ArrowUpRight />
+            </a>
+          ))}
+        </nav>
+      </dialog>
+    </>
   );
 }
