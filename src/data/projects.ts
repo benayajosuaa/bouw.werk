@@ -91,11 +91,11 @@ export const collections = [
     title: "Project Development",
     items: [
       {
-        src: "/karya/project development/villa-desa-Kengetan-Ubud-Bali.webp",
-        caption: "Vila Desa Kengetan, Ubud, Bali",
-        alt: "Pandangan deretan vila dua lantai dengan pencahayaan hangat di sepanjang kolam.",
-        width: 1672,
-        height: 941,
+        src: "/karya/project development/Pekutatan Jembrane Bali.webp",
+        caption: "Pekutatan Jembrane Bali",
+        alt: "Visual arsitektur bangunan beratap organik di tepi kolam dengan lanskap tropis saat senja.",
+        width: 737,
+        height: 431,
       },
     ],
   },
