@@ -1,72 +1,96 @@
-import { works } from "./studio";
-
-export type Category = "Eksterior" | "Interior";
-export interface Project {
-  id: string;
-  category: Category;
-  file: string;
-  width: number;
-  height: number;
-  title: string;
-  alt: string;
-  text: string;
-}
-export const projects: Project[] = [
-  ...works.map((work, i) => ({
-    ...work,
-    id: "fasad-" + (i + 1),
-    category: "Eksterior" as const,
-    height: work.width,
-    alt: work.text,
-  })),
+// Keterangan mengikuti nama aset. Ejaan “Jl2 Balitug” menunggu konfirmasi pemilik.
+export const collections = [
   {
-    id: "taman-air",
-    category: "Eksterior",
-    file: "/eksterior/4.jpeg",
-    width: 2560,
-    height: 1704,
-    title: "Taman Air Melingkar",
-    alt: "Pancuran di tengah kolam bundar yang dilingkari tanaman merah dan hijau.",
-    text: "Deretan tanaman rendah mengikuti lengkung kolam, menyisakan pandangan terbuka ke pancuran di tengah taman.",
+    title: "Arsitektur",
+    items: [
+      {
+        src: "/karya/arsitektur/jl-Juana-Menteng-Jakpus.jpeg",
+        caption: "Jl. Juana, Menteng, Jakarta Pusat",
+        alt: "Fasad putih beratap pelana dengan balkon berlapis kisi dan pagar depan.",
+        width: 1181,
+        height: 1331,
+      },
+      {
+        src: "/karya/arsitektur/jl-kemang-timur-jakartaselatan.jpeg",
+        caption: "Jl. Kemang Timur, Jakarta Selatan",
+        alt: "Hunian dua lantai dengan pilar, garasi dan taman depan pada senja hari.",
+        width: 1648,
+        height: 954,
+      },
+      {
+        src: "/karya/arsitektur/jl2-Balitug-kebayoran-baru-jakartaselatan.jpeg",
+        caption: "Hunian di Kebayoran Baru, Jakarta Selatan",
+        alt: "Tampak depan rumah dengan bidang batu terang dan kisi vertikal di atas kanopi.",
+        width: 5312,
+        height: 2988,
+      },
+      {
+        src: "/karya/arsitektur/villa-desa-Kengetan-Ubud-Bali.webp",
+        caption: "Vila Desa Kengetan, Ubud, Bali",
+        alt: "Deretan vila beratap pelana dengan bukaan kaca yang menghadap kolam.",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
   {
-    id: "kolam",
-    category: "Eksterior",
-    file: "/eksterior/5.jpeg",
-    width: 4000,
-    height: 3000,
-    title: "Kolam dengan Taman Dinding",
-    alt: "Kolam biru di bawah deretan tanaman gantung pada dinding putih.",
-    text: "Empat kelompok tanaman memberi ritme pada bidang putih yang memanjang di sisi kolam.",
+    title: "Interior Design",
+    items: [
+      {
+        src: "/karya/interior design/Kitchen apartment South Quarter, jl.TB Simatupang, jakarta selatan.jpeg",
+        caption:
+          "Dapur Apartemen South Quarter, Jl. TB Simatupang, Jakarta Selatan",
+        alt: "Meja makan membulat di samping dapur berubin biru.",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/karya/interior design/Kithcen apartment essence, jl darmawangsa, kebayoran baru, jakarta selatan.webp",
+        caption:
+          "Dapur Apartemen Essence, Jl. Darmawangsa, Kebayoran Baru, Jakarta Selatan",
+        alt: "Dapur sudut dengan meja putih dan kabinet bermotif kayu.",
+        width: 1440,
+        height: 1920,
+      },
+      {
+        src: "/karya/interior design/Living Room apartment Essence, jl Darmawangsa , kebayoran baru, jakarta selatan.jpeg",
+        caption:
+          "Ruang Duduk Apartemen Essence, Jl. Darmawangsa, Kebayoran Baru, Jakarta Selatan",
+        alt: "Sofa dan dua meja bundar di depan jendela bertirai tipis.",
+        width: 6936,
+        height: 9248,
+      },
+    ],
   },
   {
-    id: "dapur",
-    category: "Interior",
-    file: "/interior/1.jpg.webp",
-    width: 1440,
-    height: 1920,
-    title: "Dapur Sudut",
-    alt: "Meja dapur putih berbentuk L dengan kabinet bermotif kayu dan dinding gelap.",
-    text: "Meja putih mempertemukan area cuci dan kompor di sudut ruang. Bidang gelap di belakangnya menegaskan garis meja.",
+    title: "Landscape",
+    items: [
+      {
+        src: "/karya/landscape/jl. cibulan, kebayoran baru, jakarta selatan.webp",
+        caption: "Jl. Cibulan, Kebayoran Baru, Jakarta Selatan",
+        alt: "Tanaman gantung tersusun di atas dinding putih di sisi kolam biru.",
+        width: 1920,
+        height: 1440,
+      },
+      {
+        src: "/karya/landscape/RSPAD Gatot Soebroto, jakarta Pusat.webp",
+        caption: "RSPAD Gatot Soebroto, Jakarta Pusat",
+        alt: "Pancuran di kolam bundar yang dibingkai deretan tanaman merah dan hijau.",
+        width: 1920,
+        height: 1278,
+      },
+    ],
   },
   {
-    id: "ruang-duduk",
-    category: "Interior",
-    file: "/interior/2.webp",
-    width: 1440,
-    height: 1920,
-    title: "Ruang Duduk di Tepi Jendela",
-    alt: "Sofa abu-abu dan dua meja bundar di samping jendela bertirai tipis.",
-    text: "Sepasang meja bundar mengisi ruang di depan sofa. Warna bantal menggemakan bidang biru dan jingga pada lukisan.",
-  },
-  {
-    id: "meja-makan",
-    category: "Interior",
-    file: "/interior/3.jpeg",
-    width: 1200,
-    height: 1600,
-    title: "Meja Makan di Sisi Dapur",
-    alt: "Meja makan dengan ujung membulat di depan kabinet tinggi dan ubin biru.",
-    text: "Meja makan menjorok dari kabinet bawah. Lampu gantung berjajar di atasnya, sejajar dengan garis dapur.",
+    title: "Project Development",
+    items: [
+      {
+        src: "/karya/project development/villa-desa-Kengetan-Ubud-Bali.webp",
+        caption: "Vila Desa Kengetan, Ubud, Bali",
+        alt: "Pandangan deretan vila dua lantai dengan pencahayaan hangat di sepanjang kolam.",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
 ];

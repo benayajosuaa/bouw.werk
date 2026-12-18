@@ -37,7 +37,7 @@ export default function VideoCover() {
         film.pause();
         return;
       }
-      if (!film.hasAttribute("src")) film.src = "/cover/studio.mp4";
+      if (!film.hasAttribute("src")) film.src = "/cover/jasa.mp4";
       film.play().catch(() => {
         if (token === attempt) manual = false;
       });
@@ -134,14 +134,14 @@ export default function VideoCover() {
       <div className="cover-content wrap">
         <div className="cover-copy">
           <div className="label">Architecture &amp; Interior Studio</div>
-          <div className="cover-title">
+          <h1 className="cover-title">
             <span>
               <b>Arsitektur</b>
             </span>
             <span>
               <b>&amp; Interior.</b>
             </span>
-          </div>
+          </h1>
           <div className="cover-location">{site.areas.join(" — ")}</div>
         </div>
         <div className="cover-actions label">
@@ -151,7 +151,7 @@ export default function VideoCover() {
           >
             {playing ? <Pause size={16} /> : <Play size={16} />}
           </button>
-          <a href="#studio">
+          <a href="#profil">
             Jelajahi <ArrowDown size={16} />
           </a>
         </div>

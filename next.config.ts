@@ -1,12 +1,19 @@
 import type { NextConfig } from "next";
 
-import { indexable } from "./src/config/site";
+import { indexable, developmentIndexable } from "./src/config/site";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
   async headers() {
     return indexable
-      ? []
+      ? developmentIndexable
+        ? []
+        : [
+            {
+              source: "/project-development",
+              headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+            },
+          ]
       : [
           {
             source: "/:path*",
