@@ -143,7 +143,7 @@ export default function VideoCover() {
               <b>&amp; Interior.</b>
             </span>
           </h1>
-          <div className="cover-location">{site.areas.join(" — ")}</div>
+          <div className="cover-location">{site.baseLocation}</div>
         </div>
         <div className="cover-actions label">
           <button

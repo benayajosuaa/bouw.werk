@@ -47,7 +47,7 @@ export default function StudioFrame({
             <p>
               Architecture &amp; Interior
               <br />
-              {site.areas.join(" — ")}
+              {site.baseLocation}
             </p>
           </div>
           <nav aria-label="Navigasi footer">
@@ -66,11 +66,6 @@ export default function StudioFrame({
             Kembali ke atas <ArrowUp size={16} />
           </a>
         </div>
-        {site.demo && (
-          <div className="credit label">
-            Website demo by <a href="https://www.kamar320.com">Kamar320</a>.
-          </div>
-        )}
       </footer>
     </>
   );

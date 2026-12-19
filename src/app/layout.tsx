@@ -1,5 +1,12 @@
 import localFont from "next/font/local";
+import type { Metadata } from "next";
+import { site } from "@/config/site";
 import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.domain),
+  applicationName: site.name,
+};
 
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",

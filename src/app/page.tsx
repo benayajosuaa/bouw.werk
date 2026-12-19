@@ -55,11 +55,17 @@ export default function Home() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
+              "@id": site.domain + "/#studio",
               name: site.name,
               url: site.domain,
               telephone: "+" + site.phone,
-              areaServed: site.areas,
               description: site.description,
+              serviceType: site.services,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Bintaro",
+                addressCountry: "ID",
+              },
             }).replace(/</g, "\\u003c"),
           }}
         />
