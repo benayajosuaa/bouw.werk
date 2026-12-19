@@ -58,7 +58,7 @@ export default function Home() {
               "@id": site.domain + "/#studio",
               name: site.name,
               url: site.domain,
-              telephone: "+" + site.phone,
+              ...(site.phone ? { telephone: "+" + site.phone } : {}),
               description: site.description,
               serviceType: site.services,
               address: {
